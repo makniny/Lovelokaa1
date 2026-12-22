@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>عالمنا ❤</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a0a22;--card:#46123a;--rose:#ff6f91;--gold:#ffd9a0;--text:#fff1f3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(circle at 50% 0,#6b1d4f,var(--bg) 60%) var(--bg);color:var(--text);font-family:Tajawal,sans-serif;text-align:center;line-height:1.9;min-height:100vh}
+body.ruqaa{font-family:'Aref Ruqaa',serif;font-size:1.12rem}
+h1,h2{font-family:'Aref Ruqaa',serif;color:var(--gold);font-weight:700}
+section{max-width:720px;margin:0 auto;padding:30px 16px}
+a.btn{text-decoration:none;border:1px solid var(--rose);border-radius:30px;padding:10px 20px;background:var(--card);color:var(--text)}
+button,input{font:inherit;border-radius:30px;border:1px solid var(--rose);padding:10px 20px;background:var(--card);color:var(--text)}
+button{cursor:pointer}
+.screen{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;overflow:auto;background:var(--bg)}
+#lock{background:radial-gradient(circle at 20% 20%,#7a1f58 0%,#2a0a22 45%,#160414 100%);overflow:hidden}
+#lockShapes{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.lock-shape{position:absolute;opacity:.32;filter:blur(.5px);animation:floatLock 9s infinite ease-in-out}
+@keyframes floatLock{0%,100%{transform:translateY(0) rotate(0deg) scale(1)}50%{transform:translateY(-28px) rotate(160deg) scale(1.16)}}
+.lock-glow{position:fixed;width:300px;height:300px;border-radius:50%;filter:blur(75px);opacity:.28;pointer-events:none;z-index:0}
+.lock-card{position:relative;z-index:1;width:100%;max-width:420px;background:rgba(70,18,58,.58);border:1px solid rgba(255,217,160,.38);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:28px;padding:32px 22px 26px;box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 36px rgba(255,111,145,.18);display:flex;flex-direction:column;align-items:center;gap:14px}
+.lock-top-badge{font-size:.86rem;color:var(--gold);border:1px solid rgba(255,217,160,.35);background:rgba(255,255,255,.06);padding:5px 14px;border-radius:999px;letter-spacing:.04em}
+.lock-names{font-family:'Aref Ruqaa',serif;font-size:1.5rem;color:#ff9eb8;letter-spacing:.05em}
+.lock-sweet{font-size:.98rem;line-height:1.8;color:rgba(255,241,243,.92);max-width:340px}
+.lock-tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:2px}
+.lock-tags span{font-size:.8rem;color:var(--gold);background:rgba(255,217,160,.1);border:1px solid rgba(255,217,160,.25);padding:4px 10px;border-radius:999px}
+#pass{width:100%;max-width:260px;text-align:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,111,145,.65);outline:none}
+#pass:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,217,160,.18)}
+#enter{width:100%;max-width:260px;background:linear-gradient(135deg,#ff6f91,#b0124a);border:1px solid var(--gold);color:#fff;font-weight:700;box-shadow:0 10px 24px rgba(255,111,145,.32);transition:transform .2s ease}
+#enter:hover{transform:translateY(-2px)}
+#wrong{min-height:1.4em;color:#ffd9a0;font-size:.92rem}
+.hide{display:none!important}
+#modal{justify-content:safe center}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;width:100%;max-width:700px}
+#cards p{border:1px solid var(--gold);border-radius:16px;padding:14px;background:#ffffff14}
+#names{font-size:clamp(2.2rem,10vw,4rem)}
+#initials{font:700 2.4rem 'Aref Ruqaa',serif;color:var(--rose)}
+.typed{white-space:pre-line;font-size:1.25rem;max-width:600px;margin:auto;min-height:3em}
+.time{display:flex;justify-content:center;gap:8px;direction:ltr;flex-wrap:wrap}
+.time div{background:var(--card);border-radius:16px;padding:8px;min-width:70px}
+.time b{display:block;font-size:2rem;color:var(--gold)}
+.icons{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+img,video{width:100%;border-radius:18px;border:3px solid var(--gold)}
+img{aspect-ratio:3/4;object-fit:cover}
+video{margin-top:12px}
+#stars{width:100%;max-width:420px;direction:ltr}
+#stars g{cursor:pointer}
+.fall{position:fixed;top:-40px;pointer-events:none;z-index:30;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+#music{position:fixed;bottom:12px;left:12px;z-index:25}
+.love-meter-wrap{display:inline-flex;flex-direction:column;align-items:center;gap:6px;margin:14px auto 4px;cursor:pointer;user-select:none}
+.love-heart-box{position:relative;width:118px;height:106px;display:grid;place-items:center;animation:pulseHeart 1.5s infinite ease-in-out;filter:drop-shadow(0 0 18px rgba(255,111,145,.65))}
+.love-heart-box svg{width:100%;height:100%}
+.love-inf{position:absolute;font-size:2rem;font-weight:700;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.45);transform:translateY(-3px)}
+.love-meter-label{font-size:.95rem;color:var(--gold);letter-spacing:.04em}
+@keyframes pulseHeart{0%,100%{transform:scale(1)}25%{transform:scale(1.08)}45%{transform:scale(.97)}65%{transform:scale(1.05)}}
+#finalScanBtn{background:linear-gradient(135deg,#8e1b4a,#46123a);border:1px solid var(--gold);color:var(--gold);padding:13px 28px;font-weight:700;letter-spacing:.06em;box-shadow:0 8px 26px rgba(255,111,145,.28)}
+#scanOverlay{z-index:40;background:radial-gradient(circle at 50% 30%,#5b1548,#1b0718 75%);transition:background 1.2s ease;overflow:hidden}
+#scanShapes{position:fixed;inset:0;pointer-events:none;z-index:0}
+.scan-shape{position:absolute;opacity:.28;filter:blur(1px);animation:floatScan 8s infinite ease-in-out}
+@keyframes floatScan{0%,100%{transform:translateY(0) rotate(0deg) scale(1)}50%{transform:translateY(-26px) rotate(180deg) scale(1.18)}}
+.scan-content{position:relative;z-index:1;max-width:680px;width:100%;display:flex;flex-direction:column;align-items:center;gap:18px}
+.scan-badge{font-size:.95rem;color:var(--gold);letter-spacing:.14em;text-transform:uppercase}
+#scanText{font-size:clamp(1.35rem,4vw,2.2rem);min-height:4.5em;display:flex;align-items:center;justify-content:center;color:#fff;text-shadow:0 4px 20px rgba(0,0,0,.45)}
+.scan-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+@media(prefers-reduced-motion:reduce){.fall{display:none}}
+</style>
+</head>
+<body>
+<div id="lock" class="screen">
+  <div class="lock-glow" style="top:-80px;right:-60px;background:#ff6f91"></div>
+  <div class="lock-glow" style="bottom:-90px;left:-60px;background:#ffd9a0"></div>
+  <div id="lockShapes"></div>
+  <div class="lock-card">
+    <div class="lock-top-badge">✨ مكان خاص جدًا بيكي وحدك ✨</div>
+    <h1>🔐 عالمنا</h1>
+    <div class="lock-names">Maloka &hearts; Kirolos</div>
+    <p class="lock-sweet">هنا كل تفصيلة معمولة عشان تفرحك… اكتبي الباسورد يا قلبي وادخلي عالَمنا الصغير، مكان الأمان والضحك والحب اللي ملوش نهاية 💗</p>
+    <div class="lock-tags">
+      <span>♾ حب لا نهائي</span>
+      <span>🌹 ذكرياتنا</span>
+      <span>💌 رسايل ليكي</span>
+    </div>
+    <input id="pass" type="password" placeholder="اكتبي الباسورد هنا...">
+    <button id="enter">ادخلي يا قلبي ❤</button>
+    <p id="wrong"></p>
+  </div>
+</div>
+
+<main id="site" class="hide">
+  <section>
+    <button id="lang">English</button> <button id="font">خط عربي أصيل</button>
+    <h1 id="names"></h1>
+    <div id="initials"></div>
+    <p data-t="nick"></p>
+    <p class="typed" id="welcome"></p>
+    <div class="love-meter-wrap" id="loveMeter" role="button" tabindex="0" aria-label="مقياس الحب اللانهائي">
+      <div class="love-heart-box">
+        <svg viewBox="0 0 100 90" aria-hidden="true">
+          <defs>
+            <linearGradient id="loveHeartGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ff8fab"/>
+              <stop offset="100%" stop-color="#d91b5c"/>
+            </linearGradient>
+          </defs>
+          <path fill="url(#loveHeartGrad)" d="M50 84C50 84 8 56 8 28C8 14 19 5 32 5C40 5 47 9 50 16C53 9 60 5 68 5C81 5 92 14 92 28C92 56 50 84 50 84Z"/>
+        </svg>
+        <span class="love-inf">&infin;</span>
+      </div>
+      <div class="love-meter-label" id="loveMeterLabel">مقياس الحب: ∞</div>
+    </div>
+  </section>
+  <section><h2 data-t="hers"></h2><div class="time" id="c1"></div></section>
+  <section><h2 data-t="mine"></h2><div class="time" id="c2"></div></section>
+  <section><h2 data-t="since"></h2><div class="time" id="c3"></div></section>
+  <section><h2 data-t="loveT"></h2><div class="time" id="c4"></div></section>
+  <section class="icons">
+    <button data-t="mail" id="mail"></button>
+    <button data-t="eyesBtn" data-open="eyes"></button>
+    <button data-t="beautyBtn" data-open="beauty"></button>
+    <button data-t="promiseBtn" data-open="promise"></button>
+    <button data-t="sadBtn" data-open="sad"></button>
+    <button data-t="lotsBtn" data-open="lots"></button>
+    <a class="btn" data-t="call" href="tel:01002201975"></a>
+    <a class="btn" data-t="wa" href="https://wa.me/201002201975" target="_blank" rel="noopener"></a>
+  </section>
+  <section>
+    <h2 data-t="memories"></h2>
+    <div class="gallery" id="gallery"></div>
+    <video id="video" src="video.mp4" controls playsinline preload="metadata"></video>
+  </section>
+  <section>
+    <h2 data-t="starsTitle"></h2>
+    <p data-t="starsHelp"></p>
+    <svg id="stars" viewBox="0 0 100 95"><polyline id="line" fill="none" stroke="#ffd9a0" stroke-width=".8"/></svg>
+    <p class="typed" id="sky"></p>
+    <button data-t="again" id="again"></button>
+  </section>
+  <section>
+    <h2 data-t="roseT"></h2>
+    <p data-t="roseH"></p>
+    <svg id="rose" viewBox="0 0 100 100" role="button" tabindex="0" aria-label="الوردة اللي بتفتح" style="width:240px;max-width:80%;cursor:pointer"><g id="petals"></g><circle cx="50" cy="50" r="11" fill="#b0124a"/><text x="50" y="55" text-anchor="middle" font-size="13">🌹</text></svg>
+    <p class="typed" id="word"></p>
+  </section>
+  <section><h2 data-t="toTitle"></h2><p class="typed" data-t="poem"></p></section>
+  <section><button data-t="whyBtn" data-open="why"></button></section>
+  <section><button id="finalScanBtn" type="button">final scan ✨</button></section>
+</main>
+
+<div id="scanOverlay" class="screen hide" aria-live="polite">
+  <div id="scanShapes"></div>
+  <div class="scan-content">
+    <div class="scan-badge">final scan · Maloka &amp; Kirolos · ∞</div>
+    <p class="typed" id="scanText"></p>
+    <div class="scan-actions">
+      <button id="scanReplay" type="button">إعادة المسح</button>
+      <button id="scanClose" type="button">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<div id="modal" class="screen hide">
+  <h2 id="mTitle"></h2>
+  <p class="typed" id="mText"></p>
+  <div id="cards"></div>
+  <div><button id="next" data-t="next"></button> <button id="close" data-t="close"></button></div>
+</div>
+<button id="music" class="hide" aria-label="تشغيل أو إيقاف الموسيقى">🎵</button>
+<audio id="song" src="song.mp3" loop preload="metadata"></audio>
+<audio id="voice" src="voice.mp3" preload="metadata"></audio>
+
+<script>
+/* ========= عدّل البيانات دي بس ========= */
+const CFG = {
+  password: "2010113",
+  herName: {ar:"Maloka", en:"Maloka"},
+  myName: {ar:"Kirolos", en:"Kirolos"},
+  herLetter: "م",              // حرفها
+  myLetter: "ك",               // حرفك
+  herBirthday: "11-03",        // شهر-يوم
+  myBirthday: "05-03",         // شهر-يوم
+  met: "2026-09-04T00:00:00",
+  love: "2026-08-20T00:00:00",  // أول كلمة بحبك
+  photos: ["photo1.jpg","photo2.jpg","photo3.jpg","photo4.jpg","photo5.jpg"]
+};
+
+const T = {
+ar:{
+ welcome:"أهلاً بيكي في عالمنا يا أغلى ما عندي ❤\nالمكان ده اتعمل عشانك إنتي بس.\nكل ركن فيه بيقولك إني بحبك.",
+ call:"📞 كلميني هنا يا حُبي", wa:"💬 ابعتيلي واتساب",
+ nick:"أم تولين، كتكوتي 🐥", lotsBtn:"💞 كلام حب",
+ lots:"إنتي أحلى حاجة حصلتلي|وجودك جنبي كفاية عليا|ضحكتك بتنور يومي|قلبي بيرتاح لما أسمع صوتك|إنتي الأمان وسط الزحمة|كل يوم بحبك من جديد|عيني مش شايفة غيرك|إنتي أجمل دعوة دعيتها|معاكي أبسط حاجة بتبقى حلوة|إنتي حكايتي المفضلة|مكانك في قلبي محجوز ليكي|ملوكه، إنتي ملكة قلبي", roseT:"الوردة اللي بتفتح 🌹", roseH:"دوسي على الوردة",
+ words:"حبيبتي|ملوكتي|كتكوتي|أماني|فرحتي|دعوتي|عيوني|قلبي كله ليكي ❤", loveT:"من أول كلمة بحبك 💗",
+ hers:"فاضل على عيد ميلادك 🎂", mine:"فاضل على عيد ميلادي 🎈", since:"من يوم ما اتقابلنا 💞",
+ units:["يوم","ساعة","دقيقة","ثانية"], today:"النهارده العيد! كل سنة وإحنا سوا 🎉",
+ mail:"💌 صندوق الرسايل", eyesBtn:"👁️ عيونك", beautyBtn:"🌹 جمالك", promiseBtn:"🤝 وعودي ليكي", sadBtn:"🫂 افتحي لما تزعلي",
+ whyBtn:"❤ أنا ليه بحبك", memories:"ذكرياتنا 📸", starsTitle:"وصّلي النجوم ✨", starsHelp:"دوسي على النجوم بالترتيب من ١ لـ ٨", again:"من الأول",
+ sky:"نجوم السما تشهد على حبي ليكي ❤", toTitle:"إلى حبيبتي وقلبي", next:"رسالة تانية", close:"رجوع",
+ poem:"يا مَن سكنتِ القلبَ دونَ استئذانِ\nوملأتِ عمري بالهوى وأماني\nلو خيّروني في الوجودِ جميعِه\nلاخترتُ عينَكِ موطني ومكاني",
+ eyes:"عيونك مش مجرد عيون.\nدي البيت اللي برتاح فيه لما الدنيا تتعبني.\nنظرة واحدة منهم بتقول كلام ما يعرفش يقوله لساني.",
+ beauty:"جمالك مش في ملامحك بس.\nجمالك في ضحكتك، وفي طيبة قلبك، وفي طريقتك وإنتي بتحكي.\nإنتي الحلو اللي بيحلّي كل حاجة حواليه.",
+ why:"بحبك عشان معاكي ببقى على طبيعتي.\nعشان بتفهميني من غير ما أتكلم.\nعشان وجودك بيخلي اليوم العادي يوم يستاهل.\nوبحبك عشان إنتي… إنتي.",
+ promise:"أوعدك أسمعك للآخر.\nأوعدك ما أنامش وإنتي زعلانة مني من غير ما أحاول أصالحك.\nوأوعدك أفضل أختارك كل يوم.",
+ sad:"لو بتقري ده وإنتي زعلانة، خدي نفس.\nأنا جنبك، ومفيش حاجة أكبر مننا.\nكلميني، وأنا مستني أسمعك.",
+ letters:"وحشتيني قد الدنيا|ضحكتك أحلى حاجة في يومي|إنتي أماني|بحبك النهارده أكتر من امبارح|قلبي اختارك وما ندمش|معاكي الوقت بيجري|إنتي دعوتي اللي اتحققت|خلي بالك من نفسك عشاني|كل الأغاني الحلوة بتفكرني بيكي|إنتي أجمل صدفة|نفسي أكبر وأعجّز معاكي|اسمك بيخليني أبتسم|إنتي سندي وأنا سندك|مفيش زيك اتنين|أول ما أصحى بفكر فيكي|زعلك بيوجعني وفرحك بيفرحني|إنتي البيت مهما بعدت المسافات|فخور بيكي جداً|لو الزمن رجع هختارك تاني|وآخر رسالة: لسه عندي كلام كتير ليكي"
+},
+en:{
+ welcome:"Welcome to our world, my most precious one ❤\nThis place was made just for you.\nEvery corner of it says I love you.",
+ call:"📞 Call me here, my love", wa:"💬 WhatsApp me",
+ nick:"Umm Toleen, my little chick 🐥", lotsBtn:"💞 Love words",
+ lots:"You are the best thing that happened to me|Having you near is enough|Your laugh lights up my day|Your voice calms my heart|You are my calm in the crowd|I love you anew every day|I see no one but you|You are my most beautiful prayer|Simple things are lovely with you|You are my favourite story|Your place in my heart is yours|Malouka, queen of my heart", roseT:"The blooming rose 🌹", roseH:"Tap the rose",
+ words:"My love|My queen|My little chick|My safe place|My joy|My answered prayer|My eyes|My whole heart is yours ❤", loveT:"Since our first I love you 💗",
+ hers:"Until your birthday 🎂", mine:"Until my birthday 🎈", since:"Since the day we met 💞",
+ units:["days","hours","mins","secs"], today:"It's today! Happy birthday 🎉",
+ mail:"💌 Love letters", eyesBtn:"👁️ Your eyes", beautyBtn:"🌹 Your beauty", promiseBtn:"🤝 My promises", sadBtn:"🫂 Open when sad",
+ whyBtn:"❤ Why I love you", memories:"Our memories 📸", starsTitle:"Connect the stars ✨", starsHelp:"Tap the stars in order from 1 to 8", again:"Start over",
+ sky:"The stars in the sky are witness to my love for you ❤", toTitle:"To my love, my heart", next:"Another letter", close:"Back",
+ poem:"You walked into my heart without knocking\nand filled my life with love and calm.\nIf I were offered the whole world,\nI would choose your eyes as my home.",
+ eyes:"Your eyes are where I rest when the world tires me.\nOne look says what my words cannot.",
+ beauty:"Your beauty is in your laugh, your kind heart, and the way you tell a story.\nYou make everything around you lovelier.",
+ why:"I love you because I can be myself with you.\nBecause you understand me without words.\nAnd because you are you.",
+ promise:"I promise to listen.\nI promise to try to make things right before we sleep.\nI promise to keep choosing you.",
+ sad:"Take a breath.\nI am with you, and nothing is bigger than us.\nCall me.",
+ letters:"I miss you so much|Your laugh is the best part of my day|You are my safe place|I love you more than yesterday|My heart chose you and never regretted it|Time flies with you|You are my answered prayer|Take care of yourself for me|Every love song reminds me of you|You are my loveliest coincidence|I want to grow old with you|Your name makes me smile|I lean on you, lean on me|There is no one like you|You are my first thought in the morning|Your joy is my joy|You are home, however far|I am so proud of you|I would choose you again|Last one: I still have so much to tell you"
+}};
+
+const $ = s => document.querySelector(s);
+let lang = "ar", current = "", letter = 0, step = 0, done = false;
+const timers = new Map();
+let tickTimer = null, rainTimer = null;
+
+function type(el, text){
+  clearInterval(timers.get(el));
+  const chars = Array.from(text); let i = 0; el.textContent = "";
+  timers.set(el, setInterval(() => {
+    if(i >= chars.length) return clearInterval(timers.get(el));
+    el.textContent += chars[i++];
+  }, 65));
+}
+
+function render(){
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-t]").forEach(el => {
+    if(t[el.dataset.t] !== undefined) el.textContent = t[el.dataset.t];
+  });
+  $("#names").textContent = CFG.herName[lang] + " ❤ " + CFG.myName[lang];
+  $("#initials").textContent = CFG.herLetter + " ♥ " + CFG.myLetter;
+  $("#lang").textContent = lang === "ar" ? "English" : "عربي";
+  if(done) type($("#sky"), t.sky);
+  if(current && !$("#modal").classList.contains("hide")){
+    if(current === "mail") showLetter();
+    else if(current === "lots"){
+      $("#mTitle").textContent = t.lotsBtn;
+      $("#cards").innerHTML = t.lots.split("|").map(x => `<p>${x}</p>`).join("");
+    } else {
+      $("#mTitle").textContent = t[current + "Btn"];
+      type($("#mText"), t[current]);
+    }
+  }
+  tick();
+}
+
+function boxes(id, ms){
+  const s = Math.max(0, Math.floor(ms / 1000));
+  const v = [Math.floor(s/86400), Math.floor(s/3600)%24, Math.floor(s/60)%60, s%60];
+  $(id).innerHTML = v.map((n,i) => `<div><b>${n}</b>${T[lang].units[i]}</div>`).join("");
+}
+
+function birthday(id, md){
+  const [m,d] = md.split("-").map(Number);
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  let next = new Date(now.getFullYear(), m-1, d);
+  if(next.getTime() === today.getTime()){ $(id).textContent = T[lang].today; return; }
+  if(next < today) next = new Date(now.getFullYear()+1, m-1, d);
+  boxes(id, next - now);
+}
+
+function tick(){
+  birthday("#c1", CFG.herBirthday);
+  birthday("#c2", CFG.myBirthday);
+  boxes("#c3", new Date() - new Date(CFG.met));
+  boxes("#c4", new Date() - new Date(CFG.love));
+}
+
+function rain(){
+  if(document.hidden) return;
+  const el = document.createElement("span");
+  el.className = "fall";
+  el.textContent = ["❤️","🌹","💕","🌸"][Math.floor(Math.random()*4)];
+  el.style.left = Math.random()*95 + "vw";
+  el.style.fontSize = 14 + Math.random()*18 + "px";
+  el.style.animationDuration = 5 + Math.random()*5 + "s";
+  el.addEventListener("animationend", () => el.remove(), {once:true});
+  document.body.appendChild(el);
+  setTimeout(() => { if(el.isConnected) el.remove(); }, 11000);
+}
+
+function unlock(){
+  const value = $("#pass").value.trim().replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+  if(value !== CFG.password){ $("#wrong").textContent = "الباسورد غلط يا قلبي، جربي تاني 🥺"; return; }
+  $("#lock").classList.add("hide");
+  $("#site").classList.remove("hide");
+  $("#music").classList.remove("hide");
+  const song = $("#song"), voice = $("#voice");
+  song.volume = 1;
+  song.play().catch(() => {});
+  voice.onplay = () => { song.volume = 0.25; };
+  voice.onended = () => { song.volume = 1; };
+  voice.onerror = () => { song.volume = 1; };
+  voice.play().catch(() => { song.volume = 1; });
+  type($("#welcome"), T[lang].welcome);
+  if(!tickTimer) tickTimer = setInterval(tick, 1000);
+  if(!rainTimer) rainTimer = setInterval(rain, 500);
+}
+$("#enter").onclick = unlock;
+$("#pass").onkeydown = e => { if(e.key === "Enter") unlock(); };
+
+function showLetter(){
+  const list = T[lang].letters.split("|");
+  letter = ((letter % list.length) + list.length) % list.length;
+  $("#mTitle").textContent = "💌 " + (letter+1) + " / " + list.length;
+  type($("#mText"), list[letter]);
+}
+
+function openModal(key){
+  current = key;
+  $("#modal").classList.remove("hide");
+  $("#next").classList.toggle("hide", key !== "mail");
+  $("#modal").style.background = {why:"#8e1b4a", eyes:"#173b63", beauty:"#7a2638", promise:"#3d2466", sad:"#1f4d4a"}[key] || "#46123a";
+  clearInterval(timers.get($("#mText")));
+  $("#mText").textContent = "";
+  $("#mText").classList.toggle("hide", key === "lots");
+  $("#cards").classList.toggle("hide", key !== "lots");
+  if(key === "mail") return showLetter();
+  if(key === "lots"){
+    $("#mTitle").textContent = T[lang].lotsBtn;
+    $("#cards").innerHTML = T[lang].lots.split("|").map(x => `<p>${x}</p>`).join("");
+    return;
+  }
+  $("#mTitle").textContent = T[lang][key + "Btn"];
+  type($("#mText"), T[lang][key]);
+}
+
+document.querySelectorAll("[data-open]").forEach(b => b.onclick = () => openModal(b.dataset.open));
+$("#mail").onclick = () => openModal("mail");
+$("#next").onclick = () => {
+  const list = T[lang].letters.split("|");
+  letter = (letter + 1) % list.length;
+  showLetter();
+};
+$("#close").onclick = () => { clearInterval(timers.get($("#mText"))); $("#modal").classList.add("hide"); current = ""; };
+
+$("#lang").onclick = () => { lang = lang === "ar" ? "en" : "ar"; render(); type($("#welcome"), T[lang].welcome); };
+$("#font").onclick = () => document.body.classList.toggle("ruqaa");
+
+$("#gallery").innerHTML = CFG.photos.map(p => `<img src="${p}" alt="ذكرى" onerror="this.remove()">`).join("");
+$("#video").onerror = function(){ this.classList.add("hide"); };
+
+const song = $("#song");
+$("#music").onclick = () => song.paused ? song.play().catch(() => {}) : song.pause();
+let resume = false;
+$("#video").onplay = () => { resume = !song.paused; song.pause(); $("#voice").pause(); };
+$("#video").onpause = () => { if(resume) song.play().catch(() => {}); };
+
+const pts = [[50,32],[70,14],[90,32],[75,60],[50,84],[25,60],[10,32],[30,14]];
+pts.forEach(([x,y], i) => {
+  const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+  g.innerHTML = `<circle cx="${x}" cy="${y}" r="7" fill="transparent"/><text x="${x}" y="${y+3}" text-anchor="middle" font-size="9" fill="#ffd9a0">★</text><text x="${x}" y="${y+10}" text-anchor="middle" font-size="5" fill="#fff">${i+1}</text>`;
+  g.onclick = () => {
+    if(i !== step) return;
+    step++;
+    let path = pts.slice(0, step);
+    if(step === pts.length){ path = [...path, pts[0]]; done = true; type($("#sky"), T[lang].sky); }
+    $("#line").setAttribute("points", path.join(" "));
+  };
+  $("#stars").appendChild(g);
+});
+$("#again").onclick = () => { step = 0; done = false; clearInterval(timers.get($("#sky"))); $("#sky").textContent = ""; $("#line").setAttribute("points", ""); };
+
+let petals = 0;
+function bloom(){
+  const words = T[lang].words.split("|");
+  if(petals === words.length){ petals = 0; $("#petals").innerHTML = ""; $("#word").textContent = ""; return; }
+  const e = document.createElementNS("http://www.w3.org/2000/svg", "ellipse");
+  Object.entries({cx:50, cy:28, rx:13, ry:23, fill: petals % 2 ? "#ff6f91" : "#e8336d", opacity:.9, transform:`rotate(${petals*45} 50 50)`}).forEach(([k,v]) => e.setAttribute(k, v));
+  $("#petals").appendChild(e);
+  type($("#word"), words[petals++]);
+}
+$("#rose").onclick = bloom;
+$("#rose").onkeydown = e => { if(e.key === "Enter" || e.key === " ") { e.preventDefault(); bloom(); } };
+
+const SCAN_MESSAGES = [
+  "Maloka + Kirolos = حب لا نهائي ملوش نهاية ∞",
+  "وجودك في حياتي أهدى وأجمل حاجة حصلتلي.",
+  "كل يوم بيعدي وإنتي معايا بحبك أكتر من اللي قبله.",
+  "ضحكتك بتكسر أي تعب، وعينك أمان لقلبي.",
+  "لا مسافة ولا وقت يقدر يقلل من اللي جوايا ليكي.",
+  "إنتي حكايتي المفضلة ودعوتي اللي اتحققت.",
+  "مهما الدنيا اتغيرت، مكانتك في قلبي ثابتة للأبد.",
+  "Final Scan Complete: ∞% حب ووفاء لـ Maloka ❤"
+];
+const SCAN_THEMES = [
+  "radial-gradient(circle at 50% 30%,#6b1d4f,#1c0719 75%)",
+  "radial-gradient(circle at 30% 25%,#1d3c6e,#090f1d 75%)",
+  "radial-gradient(circle at 70% 30%,#6e2c1d,#1a0a07 75%)",
+  "radial-gradient(circle at 50% 60%,#1e564a,#071613 75%)",
+  "radial-gradient(circle at 40% 35%,#4d1f6b,#12071c 75%)"
+];
+let scanToken = 0;
+
+function renderScanShapes(){
+  const box = $("#scanShapes");
+  box.innerHTML = "";
+  const colors = ["#ff6f91","#ffd9a0","#8ec5fc","#c471ed","#6ee7b7"];
+  for(let i = 0; i < 16; i++){
+    const s = document.createElement("span");
+    s.className = "scan-shape";
+    const size = 24 + Math.random() * 75;
+    s.style.width = size + "px";
+    s.style.height = size + "px";
+    s.style.left = Math.random() * 100 + "%";
+    s.style.top = Math.random() * 100 + "%";
+    s.style.background = colors[i % colors.length];
+    s.style.borderRadius = i % 3 === 0 ? "18%" : i % 3 === 1 ? "35%" : "50%";
+    s.style.animationDelay = (Math.random() * 4) + "s";
+    s.style.animationDuration = (5 + Math.random() * 6) + "s";
+    box.appendChild(s);
+  }
+}
+
+function waitMs(ms){ return new Promise(r => setTimeout(r, ms)); }
+
+async function runFinalScan(){
+  const token = ++scanToken;
+  $("#scanOverlay").classList.remove("hide");
+  $("#scanText").textContent = "";
+  for(let i = 0; i < SCAN_MESSAGES.length; i++){
+    if(token !== scanToken) return;
+    $("#scanOverlay").style.background = SCAN_THEMES[i % SCAN_THEMES.length];
+    renderScanShapes();
+    const chars = Array.from(SCAN_MESSAGES[i]);
+    $("#scanText").textContent = "";
+    for(let c = 0; c < chars.length; c++){
+      if(token !== scanToken) return;
+      $("#scanText").textContent += chars[c];
+      await waitMs(55);
+    }
+    await waitMs(1400);
+  }
+}
+
+$("#finalScanBtn").onclick = runFinalScan;
+$("#scanReplay").onclick = runFinalScan;
+$("#scanClose").onclick = () => { scanToken++; $("#scanOverlay").classList.add("hide"); };
+
+function burstLove(){
+  for(let i = 0; i < 8; i++) setTimeout(rain, i * 90);
+  $("#loveMeterLabel").textContent = lang === "ar" ? "مقياس الحب: ∞ (يتصاعد)" : "Love Meter: ∞ (Rising)";
+}
+$("#loveMeter").onclick = burstLove;
+$("#loveMeter").onkeydown = e => { if(e.key === "Enter" || e.key === " ") { e.preventDefault(); burstLove(); } };
+
+function renderLockShapes(){
+  const box = $("#lockShapes");
+  if(!box) return;
+  box.innerHTML = "";
+  const items = ["❤","✨","🌹","💕","🌸","★","♡","💫"];
+  const colors = ["#ff6f91","#ffd9a0","#ff9eb8","#f8b4d9","#fff1f3"];
+  for(let i = 0; i < 20; i++){
+    const el = document.createElement("span");
+    el.className = "lock-shape";
+    el.textContent = items[i % items.length];
+    el.style.left = Math.random() * 96 + "%";
+    el.style.top = Math.random() * 96 + "%";
+    el.style.fontSize = (14 + Math.random() * 24) + "px";
+    el.style.color = colors[i % colors.length];
+    el.style.animationDelay = (Math.random() * 5) + "s";
+    el.style.animationDuration = (6 + Math.random() * 7) + "s";
+    box.appendChild(el);
+  }
+}
+renderLockShapes();
+
+render();
+</script>
+</body>
+</html>
